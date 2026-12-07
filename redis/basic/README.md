@@ -8,7 +8,8 @@
 - 04-list：列表
 - 05-set：集合
 - 06-sorted-set：有序集合
+- 07-connection-pool：连接池和客户端复用
 
 在本目录执行 go run ./01-connect 运行连接示例。Redis 连接配置来自用户主目录的 software/redis/conf/credentials.env，不要把密码配置提交到仓库。
 
-当前只有 01-connect 含代码，其余目录作为后续练习占位。
+01–07 均包含可运行示例和对应说明。

@@ -24,17 +24,12 @@ func (HelloServer) SayHello(ctx context.Context, req *hello_grpc.HelloRequest) (
 
 func main() {
 	// 只接受本机客户端连接。
-	listener, err := net.Listen("tcp", "127.0.0.1:8080")
-	if err != nil {
-		log.Fatal(err)
-	}
+	listener, _ := net.Listen("tcp", "127.0.0.1:8080")
 
 	// 将 proto 声明的服务与上面的 Go 实现关联起来。
 	server := grpc.NewServer()
 	hello_grpc.RegisterHelloServiceServer(server, &HelloServer{})
 
 	log.Println("监听地址", listener.Addr())
-	if err := server.Serve(listener); err != nil {
-		log.Fatal(err)
-	}
+	server.Serve(listener)
 }

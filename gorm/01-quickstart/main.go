@@ -16,17 +16,27 @@ type User struct {
 	Email string
 }
 
-func main() {
-	// 通过环境变量 GORM_DSN 传入真实连接串; 仓库内默认使用 * 占位脱敏
-	dsn := os.Getenv("GORM_DSN")
-	if dsn == "" {
-		dsn = "****:****@tcp(127.0.0.1:3306)/****?charset=utf8mb4&parseTime=True&loc=Local"
+func loadDSN() string {
+	if dsn := os.Getenv("GORM_DSN"); dsn != "" {
+		return dsn
 	}
-	if strings.Contains(dsn, "****") {
-		fmt.Println("请先通过环境变量 GORM_DSN 设置真实 MySQL 连接串")
-		return
+	for _, p := range []string{".env", "../.env"} {
+		data, err := os.ReadFile(p)
+		if err != nil {
+			continue
+		}
+		for _, line := range strings.Split(string(data), "\n") {
+			line = strings.TrimSpace(line)
+			if strings.HasPrefix(line, "GORM_DSN=") {
+				return strings.TrimPrefix(line, "GORM_DSN=")
+			}
+		}
 	}
+	return "****:****@tcp(127.0.0.1:3306)/****?charset=utf8mb4&parseTime=True&loc=Local"
+}
 
+func main() {
+	dsn := loadDSN()
 	db, err := gorm.Open(mysql.Open(dsn), &gorm.Config{})
 	if err != nil {
 		fmt.Println("连接数据库失败:", err)

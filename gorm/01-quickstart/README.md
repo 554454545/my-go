@@ -4,7 +4,8 @@
 
 ## 运行方式
 
+在 gorm/.env 中设置 GORM_DSN，或直接设置同名环境变量。已有环境变量优先。
+
 ```bash
-export GORM_DSN="****:****@tcp(127.0.0.1:3306)/****?charset=utf8mb4&parseTime=True&loc=Local"
 go run .
 ```

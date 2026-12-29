@@ -3,6 +3,7 @@ module my-go/gorm/01-quickstart
 go 1.27.4
 
 require (
+	github.com/joho/godotenv v1.5.1
 	gorm.io/driver/mysql v1.6.1
 	gorm.io/gorm v1.31.2
 )

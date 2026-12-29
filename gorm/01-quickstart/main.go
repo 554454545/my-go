@@ -2,8 +2,6 @@ package main
 
 import (
 	"fmt"
-	"os"
-	"strings"
 
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
@@ -16,27 +14,8 @@ type User struct {
 	Email string
 }
 
-func loadDSN() string {
-	if dsn := os.Getenv("GORM_DSN"); dsn != "" {
-		return dsn
-	}
-	for _, p := range []string{".env", "../.env"} {
-		data, err := os.ReadFile(p)
-		if err != nil {
-			continue
-		}
-		for _, line := range strings.Split(string(data), "\n") {
-			line = strings.TrimSpace(line)
-			if strings.HasPrefix(line, "GORM_DSN=") {
-				return strings.TrimPrefix(line, "GORM_DSN=")
-			}
-		}
-	}
-	return "****:****@tcp(127.0.0.1:3306)/****?charset=utf8mb4&parseTime=True&loc=Local"
-}
-
 func main() {
-	dsn := loadDSN()
+	dsn := "****:****@tcp(127.0.0.1:3306)/****?charset=utf8mb4&parseTime=True&loc=Local"
 	db, err := gorm.Open(mysql.Open(dsn), &gorm.Config{})
 	if err != nil {
 		fmt.Println("连接数据库失败:", err)
